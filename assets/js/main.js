@@ -275,28 +275,75 @@
   /* ---------- Année du footer ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  /* ---------- Prise de rendez-vous (Calendly chargé au clic) ---------- */
+  /* ---------- Prise de rendez-vous (Cal.com chargé au clic) ---------- */
   const bookingBtn = document.querySelector("[data-load-booking]");
   if (bookingBtn) {
     bookingBtn.addEventListener("click", () => {
       const container = document.querySelector("[data-booking-body]");
       const url = bookingBtn.dataset.url;
-      container.innerHTML = '<div class="calendly-inline-widget" aria-label="Agenda de prise de rendez-vous"></div>';
-      const widget = container.firstElementChild;
-      const init = () =>
-        window.Calendly.initInlineWidget({
-          url: url + (url.includes("?") ? "&" : "?") + "hide_gdpr_banner=1&background_color=161618&text_color=f3f1ec&primary_color=ff4d2e",
-          parentElement: widget
+      const calLink = bookingBtn.dataset.calLink || "raphael-pernet-frameon/30min";
+      if (!container) return;
+
+      container.innerHTML = '<div id="cal-inline-booking" class="cal-inline-widget" aria-label="Agenda de prise de rendez-vous"></div>';
+
+      const initCal = () => {
+        if (typeof window.Cal !== "function") return;
+        window.Cal("init", { origin: "https://app.cal.com" });
+        window.Cal("inline", {
+          elementOrSelector: "#cal-inline-booking",
+          calLink,
+          layout: "month_view",
+          config: { theme: "dark" }
         });
-      if (window.Calendly) return init();
-      const s = document.createElement("script");
-      s.src = "https://assets.calendly.com/assets/external/widget.js";
-      s.async = true;
-      s.onload = init;
-      s.onerror = () => {
-        container.innerHTML = `<div class="booking-placeholder"><p>Le calendrier n'a pas pu se charger.</p><a class="btn" href="${escapeHTML(url)}" target="_blank" rel="noopener">Ouvrir l'agenda dans un nouvel onglet ${ICONS.arrowUpRight}</a></div>`;
+        window.Cal("ui", {
+          theme: "dark",
+          styles: { branding: { brandColor: "#ff4d2e" } },
+          hideEventTypeDetails: false,
+          layout: "month_view"
+        });
       };
-      document.head.appendChild(s);
+
+      if (typeof window.Cal === "function") {
+        initCal();
+        return;
+      }
+
+      ((C, A, L) => {
+        const p = (a, ar) => { a.q.push(ar); };
+        const d = C.document;
+        C.Cal = C.Cal || function () {
+          const cal = C.Cal;
+          const ar = arguments;
+          if (!cal.loaded) {
+            cal.ns = {};
+            cal.q = cal.q || [];
+            const s = d.createElement("script");
+            s.src = A;
+            s.async = true;
+            s.onerror = () => {
+              container.innerHTML = `<div class="booking-placeholder"><p>Le calendrier n'a pas pu se charger.</p><a class="btn" href="${escapeHTML(url)}" target="_blank" rel="noopener">Ouvrir l'agenda dans un nouvel onglet ${ICONS.arrowUpRight}</a></div>`;
+            };
+            d.head.appendChild(s);
+            cal.loaded = true;
+          }
+          if (ar[0] === L) {
+            const api = function () { p(api, arguments); };
+            const namespace = ar[1];
+            api.q = api.q || [];
+            if (typeof namespace === "string") {
+              cal.ns[namespace] = cal.ns[namespace] || api;
+              p(cal.ns[namespace], ar);
+              p(cal, ["initNamespace", namespace]);
+            } else {
+              p(cal, ar);
+            }
+            return;
+          }
+          p(cal, ar);
+        };
+      })(window, "https://app.cal.com/embed/embed.js", "init");
+
+      initCal();
     });
   }
 
