@@ -2008,11 +2008,34 @@ em, .serif {
   gap: 28px;
 }
 @media (min-width: 900px) {
-  .contact-grid { grid-template-columns: 1fr 1fr; gap: 36px 44px; align-items: start; }
+  .contact-grid { grid-template-columns: 1fr 1fr; gap: 36px 44px; align-items: stretch; }
   .contact-grid .booking { grid-column: 1 / -1; }
 }
 
-.contact-cards { display: grid; gap: 14px; }
+.contact-direct,
+.contact-prep {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-cards { display: grid; gap: 14px; flex: 1; }
+@media (min-width: 900px) {
+  .contact-cards { grid-auto-rows: 1fr; }
+}
+
+.prep-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 32px -18px rgb(20 21 25 / 0.1);
+}
 
 .contact-card {
   display: flex;
@@ -2092,14 +2115,18 @@ em, .serif {
 
 .cal-inline-widget { min-width: 0; width: 100%; overflow: hidden; }
 
-.info-list { list-style: none; display: grid; gap: 16px; counter-reset: info; }
+.info-list { list-style: none; display: grid; gap: 14px; counter-reset: info; margin: 0; padding: 0; }
 .info-list li {
   counter-increment: info;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 16px;
-  padding-bottom: 16px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
+}
+.info-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 .info-list li::before {
   content: "0" counter(info);
