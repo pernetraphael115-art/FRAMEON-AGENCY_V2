@@ -31,7 +31,7 @@
   const escapeHTML = (str) =>
     String(str ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-  const projectHref = (p) => p.url || `projet.html?p=${encodeURIComponent(p.slug)}`;
+  const projectHref = (p) => p.url || `/projet?p=${encodeURIComponent(p.slug)}`;
 
   /* ---------- Header : état au scroll ---------- */
   const header = document.querySelector(".site-header");

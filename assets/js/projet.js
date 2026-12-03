@@ -1,6 +1,6 @@
 /* =====================================================================
-   FRAMEON AGENCY — Page projet (rendu dynamique via projet.html?p=<slug>
-   ou enrichissement des pages statiques projet-<slug>.html)
+   FRAMEON AGENCY — Page projet (rendu dynamique via /projet?p=<slug>
+   ou enrichissement des pages statiques /projet-<slug>)
    ===================================================================== */
 (function () {
   "use strict";
@@ -27,16 +27,16 @@
       <section class="container not-found">
         <div class="project-back-bar">
           <div class="project-back-actions">
-            <a class="btn btn--back btn--small" href="realisations.html">${ICONS.arrowLeft} Retour aux réalisations</a>
-            <a class="btn btn--ghost btn--small" href="index.html">Retour à l'accueil</a>
+            <a class="btn btn--back btn--small" href="/realisations">${ICONS.arrowLeft} Retour aux réalisations</a>
+            <a class="btn btn--ghost btn--small" href="/">Retour à l'accueil</a>
           </div>
         </div>
         <p class="eyebrow"><span class="rec-dot"></span>Erreur 404</p>
         <h1 class="display mt-s">Ce projet est <em>hors cadre.</em></h1>
         <p class="lead mt-m">Le projet demandé n'existe pas ou a été déplacé.</p>
         <div class="btn-row mt-m">
-          <a class="btn" href="realisations.html">Voir toutes nos réalisations ${ICONS.arrow}</a>
-          <a class="btn btn--ghost" href="index.html">Retour à l'accueil</a>
+          <a class="btn" href="/realisations">Voir toutes nos réalisations ${ICONS.arrow}</a>
+          <a class="btn btn--ghost" href="/">Retour à l'accueil</a>
         </div>
       </section>`;
     return;
@@ -86,12 +86,12 @@
       <div class="container">
         <div class="project-back-bar">
           <div class="project-back-actions">
-            <a class="btn btn--back btn--small" href="realisations.html">${ICONS.arrowLeft} Retour aux réalisations</a>
-            <a class="btn btn--ghost btn--small" href="index.html">Retour à l'accueil</a>
+            <a class="btn btn--back btn--small" href="/realisations">${ICONS.arrowLeft} Retour aux réalisations</a>
+            <a class="btn btn--ghost btn--small" href="/">Retour à l'accueil</a>
           </div>
           <ol class="breadcrumb" aria-label="Fil d'Ariane">
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="realisations.html">Réalisations</a></li>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/realisations">Réalisations</a></li>
             <li aria-current="page">${e(p.client)}</li>
           </ol>
         </div>
@@ -222,8 +222,8 @@
           <span class="btn btn--ghost">Découvrir ${ICONS.arrow}</span>
         </a>
         <div class="project-back-actions mt-m reveal">
-          <a class="btn btn--back btn--small" href="realisations.html">${ICONS.arrowLeft} Toutes les réalisations</a>
-          <a class="btn btn--ghost btn--small" href="index.html">Retour à l'accueil</a>
+          <a class="btn btn--back btn--small" href="/realisations">${ICONS.arrowLeft} Toutes les réalisations</a>
+          <a class="btn btn--ghost btn--small" href="/">Retour à l'accueil</a>
         </div>
       </div>
     </section>
@@ -234,7 +234,7 @@
           <h2 class="h2">Et si le prochain cas client, <em>c'était le vôtre ?</em></h2>
           <p>Parlez-nous de vos enjeux. Nous revenons vers vous avec des idées concrètes, pas avec un devis générique.</p>
           <div class="btn-row">
-            <a class="btn" href="contact.html#rendez-vous">Prendre rendez-vous ${ICONS.arrow}</a>
+            <a class="btn" href="/contact#rendez-vous">Prendre rendez-vous ${ICONS.arrow}</a>
             <a class="btn btn--ghost" href="tel:+33630424248">06 30 42 42 48</a>
           </div>
         </div>

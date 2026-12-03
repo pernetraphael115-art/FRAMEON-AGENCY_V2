@@ -7,7 +7,7 @@
    Pour ajouter un projet : copiez un bloc { ... }, changez le "slug"
    (identifiant unique, sans espace ni accent), et remplissez les champs.
    La page dédiée sera automatiquement accessible via :
-       projet.html?p=<slug>
+       /projet?p=<slug>
 
    Champs :
    - slug          : identifiant dans l'URL
@@ -34,7 +34,7 @@
 window.FRAMEON_PROJETS = [
   {
     slug: "inauguration-centre-formation-alimak",
-    url: "projet-inauguration-centre-formation-alimak.html",
+    url: "/projet-inauguration-centre-formation-alimak",
     titre: "Inauguration du nouveau centre de formation : valoriser l'expertise et fédérer les équipes",
     client: "Groupe Alimak",
     secteur: "Industrie & solutions d'accès vertical",
@@ -113,7 +113,7 @@ window.FRAMEON_PROJETS = [
 
   {
     slug: "aftermovie-cabaret-sauvage-paris",
-    url: "projet-aftermovie-cabaret-sauvage-paris.html",
+    url: "/projet-aftermovie-cabaret-sauvage-paris",
     titre: "Aftermovie au Cabaret Sauvage : capter l'énergie de la soirée et faire rayonner l'événement",
     client: "Cabaret Sauvage · Divine Musique & 1.2.3. Sauvage",
     secteur: "Événementiel & spectacle vivant",
@@ -186,7 +186,7 @@ window.FRAMEON_PROJETS = [
 
   {
     slug: "evenement-interne-agences-foncia",
-    url: "projet-evenement-interne-agences-foncia.html",
+    url: "/projet-evenement-interne-agences-foncia",
     titre: "Réunion inter-agences & direction : fédérer les équipes autour d'un événement interne",
     client: "Foncia",
     secteur: "Immobilier & services résidentiels",
@@ -265,7 +265,7 @@ window.FRAMEON_PROJETS = [
 
   {
     slug: "campagne-social-media-sochic-paris",
-    url: "projet-campagne-social-media-sochic-paris.html",
+    url: "/projet-campagne-social-media-sochic-paris",
     titre: "Campagne réseaux sociaux : sublimer le luxe de seconde main au cœur de Paris",
     client: "SoChic Paris",
     secteur: "Mode & luxe de seconde main",
@@ -367,7 +367,7 @@ window.FRAMEON_PROJETS = [
 
   {
     slug: "instant-parisien-influence-reseaux-sociaux",
-    url: "projet-instant-parisien-influence-reseaux-sociaux.html",
+    url: "/projet-instant-parisien-influence-reseaux-sociaux",
     titre: "« Instant Parisien » : développer l'audience d'une créatrice et séduire les marques",
     client: "Yen · Créatrice de contenu",
     secteur: "Influence, mode & lifestyle",
@@ -445,7 +445,7 @@ window.FRAMEON_PROJETS = [
 
   {
     slug: "presentation-complexe-padel-95",
-    url: "projet-presentation-complexe-padel-95.html",
+    url: "/projet-presentation-complexe-padel-95",
     titre: "Présentation du complexe Padel 95 : promouvoir le club sur les réseaux et sur écran géant en entrée",
     client: "Padel 95 Pontoise",
     secteur: "Complexe sportif & loisirs indoor",
@@ -525,7 +525,7 @@ window.FRAMEON_PROJETS = [
 
   {
     slug: "presentation-cowool-cergy-coliving-coworking",
-    url: "projet-presentation-cowool-cergy-coliving-coworking.html",
+    url: "/projet-presentation-cowool-cergy-coliving-coworking",
     titre: "Présentation de CoWool Cergy : un film vertical attractif au cœur du coliving & coworking",
     client: "CoWool Cergy",
     secteur: "Coliving, coworking & hospitalité",
@@ -605,7 +605,7 @@ window.FRAMEON_PROJETS = [
 
   {
     slug: "reportage-photo-showroom-securite-i-lynx",
-    url: "projet-reportage-photo-showroom-securite-i-lynx.html",
+    url: "/projet-reportage-photo-showroom-securite-i-lynx",
     titre: "Valoriser le showroom haute sécurité d'i-Lynx par un reportage photographique",
     client: "i-Lynx · Pardalys",
     secteur: "Systèmes de sécurité, sûreté & vidéosurveillance",
