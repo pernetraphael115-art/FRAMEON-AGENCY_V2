@@ -333,7 +333,7 @@
     bookingBtn.addEventListener("click", () => {
       const container = document.querySelector("[data-booking-body]");
       const url = bookingBtn.dataset.url;
-      const calLink = bookingBtn.dataset.calLink || "raphael-pernet-frameon/30min";
+      const calLink = bookingBtn.dataset.calLink || "matthis-pernet-frameon/30min";
       const isCompact = window.innerWidth < 860;
 
       ensureCal(url, container);
