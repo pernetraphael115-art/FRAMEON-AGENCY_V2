@@ -2007,7 +2007,10 @@ em, .serif {
   display: grid;
   gap: 28px;
 }
-@media (min-width: 1000px) { .contact-grid { grid-template-columns: 1fr 1.25fr; gap: 36px; align-items: start; } }
+@media (min-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr 1fr; gap: 36px 44px; align-items: start; }
+  .contact-grid .booking { grid-column: 1 / -1; }
+}
 
 .contact-cards { display: grid; gap: 14px; }
 
@@ -2051,14 +2054,30 @@ em, .serif {
   overflow: hidden;
 }
 .booking-head {
-  padding: clamp(22px, 3vw, 40px);
-  display: grid;
-  gap: 12px;
+  padding: clamp(20px, 2.6vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 24px;
   border-bottom: 1px solid var(--line);
 }
+.booking-head-copy { display: grid; gap: 10px; max-width: 62ch; }
 .booking-head h2 { font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.1rem); }
 .booking-head p { color: var(--muted); }
-.booking-body { min-height: 280px; display: grid; }
+.booking-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.booking-ext-link:hover { color: var(--text); }
+.booking-ext-link svg { width: 16px; height: 16px; }
+.booking-body { min-height: 220px; display: grid; }
 
 .booking-placeholder {
   display: grid;
@@ -2066,12 +2085,12 @@ em, .serif {
   align-content: center;
   gap: 18px;
   text-align: center;
-  padding: 40px 20px;
+  padding: 36px 20px;
 }
 .booking-placeholder small { color: var(--muted); max-width: 46ch; font-size: 0.82rem; }
 .booking-placeholder small a { text-decoration: underline; }
 
-.cal-inline-widget { min-width: 0; width: 100%; min-height: 540px; overflow: auto; }
+.cal-inline-widget { min-width: 0; width: 100%; overflow: hidden; }
 
 .info-list { list-style: none; display: grid; gap: 16px; counter-reset: info; }
 .info-list li {

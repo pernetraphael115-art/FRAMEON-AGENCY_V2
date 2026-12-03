@@ -275,39 +275,11 @@
   /* ---------- Année du footer ---------- */
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  /* ---------- Prise de rendez-vous (Cal.com chargé au clic) ---------- */
+  /* ---------- Prise de rendez-vous (Cal.com : plein écran modal mobile / pleine largeur desktop) ---------- */
   const bookingBtn = document.querySelector("[data-load-booking]");
   if (bookingBtn) {
-    bookingBtn.addEventListener("click", () => {
-      const container = document.querySelector("[data-booking-body]");
-      const url = bookingBtn.dataset.url;
-      const calLink = bookingBtn.dataset.calLink || "raphael-pernet-frameon/30min";
-      if (!container) return;
-
-      container.innerHTML = '<div id="cal-inline-booking" class="cal-inline-widget" aria-label="Agenda de prise de rendez-vous"></div>';
-
-      const initCal = () => {
-        if (typeof window.Cal !== "function") return;
-        window.Cal("init", { origin: "https://app.cal.com" });
-        window.Cal("inline", {
-          elementOrSelector: "#cal-inline-booking",
-          calLink,
-          layout: "month_view",
-          config: { theme: "dark" }
-        });
-        window.Cal("ui", {
-          theme: "dark",
-          styles: { branding: { brandColor: "#ff4d2e" } },
-          hideEventTypeDetails: false,
-          layout: "month_view"
-        });
-      };
-
-      if (typeof window.Cal === "function") {
-        initCal();
-        return;
-      }
-
+    const ensureCal = (url, container) => {
+      if (typeof window.Cal === "function") return;
       ((C, A, L) => {
         const p = (a, ar) => { a.q.push(ar); };
         const d = C.document;
@@ -321,7 +293,11 @@
             s.src = A;
             s.async = true;
             s.onerror = () => {
-              container.innerHTML = `<div class="booking-placeholder"><p>Le calendrier n'a pas pu se charger.</p><a class="btn" href="${escapeHTML(url)}" target="_blank" rel="noopener">Ouvrir l'agenda dans un nouvel onglet ${ICONS.arrowUpRight}</a></div>`;
+              if (container) {
+                container.innerHTML = `<div class="booking-placeholder"><p>Le calendrier n'a pas pu se charger.</p><a class="btn" href="${escapeHTML(url)}" target="_blank" rel="noopener">Ouvrir l'agenda dans un nouvel onglet ${ICONS.arrowUpRight}</a></div>`;
+              } else {
+                window.open(url, "_blank", "noopener");
+              }
             };
             d.head.appendChild(s);
             cal.loaded = true;
@@ -343,7 +319,41 @@
         };
       })(window, "https://app.cal.com/embed/embed.js", "init");
 
-      initCal();
+      window.Cal("init", { origin: "https://app.cal.com" });
+      window.Cal("ui", {
+        theme: "dark",
+        styles: { branding: { brandColor: "#ff4d2e" } },
+        cssVarsPerTheme: { dark: { "cal-brand": "#ff4d2e" } },
+        hideEventTypeDetails: true,
+        showTimezoneWhenEventDetailsHidden: true,
+        layout: "month_view"
+      });
+    };
+
+    bookingBtn.addEventListener("click", () => {
+      const container = document.querySelector("[data-booking-body]");
+      const url = bookingBtn.dataset.url;
+      const calLink = bookingBtn.dataset.calLink || "raphael-pernet-frameon/30min";
+      const isCompact = window.innerWidth < 860;
+
+      ensureCal(url, container);
+
+      if (isCompact) {
+        window.Cal("modal", {
+          calLink,
+          config: { theme: "dark", layout: "month_view" }
+        });
+        return;
+      }
+
+      if (!container) return;
+      container.innerHTML = '<div id="cal-inline-booking" class="cal-inline-widget" aria-label="Agenda de prise de rendez-vous"></div>';
+      window.Cal("inline", {
+        elementOrSelector: "#cal-inline-booking",
+        calLink,
+        layout: "month_view",
+        config: { theme: "dark", layout: "month_view" }
+      });
     });
   }
 
