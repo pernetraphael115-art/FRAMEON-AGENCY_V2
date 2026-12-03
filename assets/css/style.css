@@ -786,14 +786,55 @@ em, .serif {
   position: absolute;
   inset: 0;
   z-index: 0;
+  background-color: var(--bg);
 }
 .hero-media video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   background-color: var(--bg);
+  pointer-events: none;
   -webkit-transform: translate3d(0, 0, 0);
   transform: translate3d(0, 0, 0);
+}
+.hero-media video::-webkit-media-controls,
+.hero-media video::-webkit-media-controls-enclosure,
+.hero-media video::-webkit-media-controls-panel,
+.hero-media video::-webkit-media-controls-start-playback-button,
+.hero-media video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  opacity: 0 !important;
+  -webkit-appearance: none !important;
+  pointer-events: none !important;
+}
+.hero-media.is-blocked video {
+  opacity: 0;
+}
+.hero-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+.hero-media.is-playing .hero-poster {
+  opacity: 0;
+}
+@keyframes hero-poster-drift {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.06) translate3d(0, -1%, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-media.is-blocked .hero-poster {
+    animation: hero-poster-drift 18s ease-in-out infinite alternate;
+  }
 }
 
 .hero::before {
@@ -833,24 +874,6 @@ em, .serif {
 }
 
 .hero-bottom .lead { color: rgb(246 244 239 / 0.88); max-width: 48ch; }
-
-.video-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 42px;
-  padding: 9px 16px 9px 12px;
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.25);
-  background: rgb(17 18 22 / 0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: #f6f4ef;
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-.video-toggle svg { width: 18px; height: 18px; }
 
 /* Coins de cadre décoratifs (motif FrameOn) */
 .frame-corners {

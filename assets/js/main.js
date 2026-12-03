@@ -77,6 +77,14 @@
   /* ---------- Vidéo d'accueil (lecture en boucle continue) ---------- */
   const heroVideo = document.querySelector("[data-hero-video]");
   if (heroVideo) {
+    const heroMedia = heroVideo.closest(".hero-media");
+    const mobileVideoQuery = window.matchMedia("(max-width: 900px)");
+    const GESTURE_EVENTS = ["touchend", "pointerup", "click", "keydown"];
+    let gesturesBound = false;
+
+    heroVideo.controls = false;
+    heroVideo.removeAttribute("controls");
+    heroVideo.disablePictureInPicture = true;
     heroVideo.defaultMuted = true;
     heroVideo.muted = true;
     heroVideo.loop = true;
@@ -85,40 +93,129 @@
     heroVideo.setAttribute("playsinline", "");
     heroVideo.setAttribute("webkit-playsinline", "");
 
+    const selectHeroSource = () => {
+      const targetSrc = mobileVideoQuery.matches
+        ? heroVideo.dataset.srcMobile
+        : heroVideo.dataset.srcDesktop;
+      if (targetSrc && heroVideo.getAttribute("src") !== targetSrc) {
+        heroVideo.src = targetSrc;
+        heroVideo.load();
+      }
+    };
+
+    const markPlaying = () => {
+      if (!heroMedia) return;
+      heroMedia.classList.remove("is-blocked");
+      heroMedia.classList.add("is-playing");
+    };
+
+    const markBlocked = () => {
+      if (!heroMedia) return;
+      heroMedia.classList.remove("is-playing");
+      heroMedia.classList.add("is-blocked");
+    };
+
+    const onGestureUnlock = () => attemptHeroPlay();
+
+    const bindGestureUnlock = () => {
+      if (gesturesBound || reduceMotion.matches) return;
+      gesturesBound = true;
+      GESTURE_EVENTS.forEach((evt) => {
+        window.addEventListener(evt, onGestureUnlock, { capture: true, passive: true });
+      });
+    };
+
+    const unbindGestureUnlock = () => {
+      if (!gesturesBound) return;
+      gesturesBound = false;
+      GESTURE_EVENTS.forEach((evt) => {
+        window.removeEventListener(evt, onGestureUnlock, { capture: true });
+      });
+    };
+
     const attemptHeroPlay = () => {
       if (reduceMotion.matches) {
         heroVideo.removeAttribute("autoplay");
         heroVideo.pause();
+        if (heroMedia) heroMedia.classList.remove("is-playing", "is-blocked");
+        unbindGestureUnlock();
         return;
       }
-      if (!heroVideo.paused) return;
+      selectHeroSource();
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      if (!heroVideo.paused && !heroVideo.ended && heroVideo.readyState >= 2) {
+        unbindGestureUnlock();
+        markPlaying();
+        return;
+      }
       const p = heroVideo.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          unbindGestureUnlock();
+          if (heroVideo.readyState >= 2 && !heroVideo.paused) markPlaying();
+        }).catch((err) => {
+          if (reduceMotion.matches) return;
+          if (err && err.name === "NotAllowedError") {
+            heroVideo.removeAttribute("autoplay");
+            markBlocked();
+          }
+          bindGestureUnlock();
+        });
+      }
     };
 
     const syncHeroMotion = (prefersReduced) => {
       if (prefersReduced) {
         heroVideo.removeAttribute("autoplay");
         heroVideo.pause();
+        if (heroMedia) heroMedia.classList.remove("is-playing", "is-blocked");
+        unbindGestureUnlock();
       } else {
         attemptHeroPlay();
       }
     };
 
+    if (!heroVideo.paused && !heroVideo.ended && (heroVideo.currentTime > 0 || heroVideo.readyState >= 3)) {
+      markPlaying();
+    }
+
     syncHeroMotion(reduceMotion.matches);
     if (typeof reduceMotion.addEventListener === "function") {
       reduceMotion.addEventListener("change", (e) => syncHeroMotion(e.matches));
     }
-    ["loadedmetadata", "loadeddata", "canplay"].forEach((evt) => {
-      heroVideo.addEventListener(evt, attemptHeroPlay, { passive: true });
+    if (typeof mobileVideoQuery.addEventListener === "function") {
+      mobileVideoQuery.addEventListener("change", () => {
+        if (!reduceMotion.matches) attemptHeroPlay();
+      });
+    }
+    ["loadedmetadata", "loadeddata", "canplay", "canplaythrough"].forEach((evt) => {
+      heroVideo.addEventListener(evt, () => {
+        if (!reduceMotion.matches && heroVideo.paused) attemptHeroPlay();
+      }, { passive: true });
     });
+    heroVideo.addEventListener("playing", () => {
+      unbindGestureUnlock();
+      markPlaying();
+    }, { passive: true });
+    heroVideo.addEventListener("timeupdate", () => {
+      if (!heroVideo.paused && !heroVideo.ended && heroVideo.currentTime > 0) markPlaying();
+    }, { passive: true });
+    heroVideo.addEventListener("ended", () => {
+      if (reduceMotion.matches) return;
+      heroVideo.currentTime = 0;
+      attemptHeroPlay();
+    }, { passive: true });
+    heroVideo.addEventListener("pause", () => {
+      if (!reduceMotion.matches && !heroVideo.ended && document.visibilityState === "visible") {
+        if (heroMedia) heroMedia.classList.remove("is-playing");
+        attemptHeroPlay();
+      }
+    }, { passive: true });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") attemptHeroPlay();
     });
-    // Fallback pour iOS en Mode économie d'énergie : démarre au premier toucher
-    ["touchstart", "pointerdown"].forEach((evt) => {
-      window.addEventListener(evt, attemptHeroPlay, { once: true, passive: true });
-    });
+    window.addEventListener("pageshow", attemptHeroPlay, { passive: true });
   }
 
   /* ---------- Apparition au scroll ---------- */
