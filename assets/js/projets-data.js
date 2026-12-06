@@ -455,8 +455,9 @@ window.FRAMEON_PROJETS = [
       "assets/img/padel-1.jpg",
       "assets/img/padel-2.jpg",
       "assets/img/padel-3.jpg",
-      "assets/img/padel-5.jpg",
-      "assets/img/padel-6.jpg"
+      "assets/img/padel-7.jpg",
+      "assets/img/padel-8.jpg",
+      "assets/img/padel-9.jpg"
     ],
     video: {
       type: "fichier",
