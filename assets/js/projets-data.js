@@ -271,7 +271,7 @@ window.FRAMEON_PROJETS = [
     secteur: "Mode & luxe de seconde main",
     categorie: "Publicité & réseaux sociaux",
     annee: "2025",
-    livrables: "2 films verticaux (Lifestyle Outdoor & Mode Indoor) + shooting photo éditorial (12 visuels)",
+    livrables: "2 films verticaux (Lifestyle Outdoor & Mode Indoor) + shooting photo éditorial",
     duree: "Livraison selon les deadlines client",
     accroche:
       "Une campagne publicitaire vidéo et photo pensée pour les réseaux sociaux afin d'incarner l'élégance parisienne et valoriser des pièces de luxe de seconde main.",
@@ -281,14 +281,8 @@ window.FRAMEON_PROJETS = [
       "assets/img/sochic-2.jpg",
       "assets/img/sochic-3.jpg",
       "assets/img/sochic-4.jpg",
-      "assets/img/sochic-5.jpg",
       "assets/img/sochic-6.jpg",
-      "assets/img/sochic-7.jpg",
-      "assets/img/sochic-8.jpg",
-      "assets/img/sochic-9.jpg",
-      "assets/img/sochic-10.jpg",
-      "assets/img/sochic-11.jpg",
-      "assets/img/sochic-12.jpg"
+      "assets/img/sochic-8.jpg"
     ],
     video: {
       type: "fichier",
