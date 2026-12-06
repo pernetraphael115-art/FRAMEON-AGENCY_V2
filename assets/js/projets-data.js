@@ -278,11 +278,10 @@ window.FRAMEON_PROJETS = [
     cover: "assets/img/sochic-cover.jpg",
     galerie: [
       "assets/img/sochic-1.jpg",
-      "assets/img/sochic-2.jpg",
       "assets/img/sochic-3.jpg",
       "assets/img/sochic-4.jpg",
       "assets/img/sochic-6.jpg",
-      "assets/img/sochic-8.jpg"
+      "assets/img/sochic-8-zoom.jpg"
     ],
     video: {
       type: "fichier",
